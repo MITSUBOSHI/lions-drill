@@ -28,6 +28,7 @@ import Draft2022 from "@/data/draft/2022.jsonl.json";
 import Draft2023 from "@/data/draft/2023.jsonl.json";
 import Draft2024 from "@/data/draft/2024.jsonl.json";
 import Draft2025 from "@/data/draft/2025.jsonl.json";
+import Draft2026 from "@/data/draft/2026.jsonl.json";
 import { DraftPick, DraftYear } from "@/types/DraftPick";
 
 export const draftByYearMap: Record<DraftYear, DraftPick[]> = {
@@ -56,4 +57,5 @@ export const draftByYearMap: Record<DraftYear, DraftPick[]> = {
   2023: Draft2023 as DraftPick[],
   2024: Draft2024 as DraftPick[],
   2025: Draft2025 as DraftPick[],
+  2026: Draft2026 as DraftPick[],
 };

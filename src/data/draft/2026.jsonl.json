@@ -1,0 +1,10 @@
+[
+  {"year":2026,"category":"regular","round":1,"name":"川尻 啓人","name_kana":"かわじり けいと","position":"投手","team":"亜細亜大学","team_kana":"","isLotteryLoss":false},
+  {"year":2026,"category":"regular","round":2,"name":"柿本 晟弥","name_kana":"かきもと せいや","position":"投手","team":"パナソニック","team_kana":"","isLotteryLoss":false},
+  {"year":2026,"category":"regular","round":3,"name":"沢山 優介","name_kana":"さわやま ゆうすけ","position":"投手","team":"ヤマハ","team_kana":"","isLotteryLoss":false},
+  {"year":2026,"category":"regular","round":4,"name":"田中 諒","name_kana":"たなか りょう","position":"捕手","team":"日本大学第三高","team_kana":"","isLotteryLoss":false},
+  {"year":2026,"category":"regular","round":5,"name":"中津 大和","name_kana":"なかつ やまと","position":"外野手","team":"日本生命","team_kana":"","isLotteryLoss":false},
+  {"year":2026,"category":"development","round":1,"name":"三浦 遼大","name_kana":"みうら りょうだい","position":"投手","team":"茨城アストロプラネッツ","team_kana":"","isLotteryLoss":false},
+  {"year":2026,"category":"development","round":2,"name":"川島 謙心","name_kana":"かわしま けんしん","position":"投手","team":"龍谷大学付属平安高","team_kana":"","isLotteryLoss":false},
+  {"year":2026,"category":"development","round":3,"name":"後藤 幸樹","name_kana":"ごとう こうき","position":"捕手","team":"沼津商業高","team_kana":"","isLotteryLoss":false}
+]
