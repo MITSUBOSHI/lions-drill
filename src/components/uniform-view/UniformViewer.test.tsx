@@ -188,6 +188,6 @@ describe("UniformViewer", () => {
         expect.stringContaining("?number=2"),
       );
     });
-    expect(screen.getByTestId("icon-check")).toBeInTheDocument();
+    expect(await screen.findByTestId("icon-check")).toBeInTheDocument();
   });
 });

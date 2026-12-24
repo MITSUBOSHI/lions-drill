@@ -260,7 +260,6 @@ describe("LineupCreator", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     // html2canvasのモックを上書き
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
     jest.requireMock("html2canvas").default.mockImplementation(html2canvasMock);
   });
 

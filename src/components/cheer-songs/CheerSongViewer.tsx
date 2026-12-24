@@ -9,12 +9,7 @@ import Ruby from "@/components/common/Ruby";
 import CheerSongCard from "./CheerSongCard";
 
 type CategoryTab =
-  | "pitcher"
-  | "individual"
-  | "other"
-  | "manager"
-  | "chance"
-  | "anthem";
+  "pitcher" | "individual" | "other" | "manager" | "chance" | "anthem";
 
 const tabs: { key: CategoryTab; label: ReactNode }[] = [
   {
