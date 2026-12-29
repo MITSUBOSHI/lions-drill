@@ -144,7 +144,7 @@ export default function YearSelector({
 
       {isOpen && (
         <div
-          className="absolute w-full max-h-[300px] overflow-y-auto mt-2 bg-[var(--surface-card-subtle)] border border-[var(--border-brand)] rounded-md shadow-md z-10"
+          className="absolute w-full max-h-[300px] overflow-y-auto mt-2 bg-[var(--surface-card-subtle)] border border-[var(--border-brand)] rounded-md shadow-md z-20"
           role="listbox"
           ref={listRef}
           aria-label={label}
