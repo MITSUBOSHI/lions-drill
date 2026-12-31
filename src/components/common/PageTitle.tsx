@@ -7,7 +7,7 @@ type PageTitleProps = {
 
 export default function PageTitle({ title, reading }: PageTitleProps) {
   return (
-    <h1 className="text-4xl font-bold">
+    <h1 className="text-2xl sm:text-3xl font-bold leading-snug">
       <Ruby reading={reading}>{title}</Ruby>
     </h1>
   );

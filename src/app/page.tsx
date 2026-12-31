@@ -5,111 +5,79 @@ import { navItems } from "@/constants/navigation";
 import Ruby from "@/components/common/Ruby";
 import { TEAM } from "@/config/team";
 
-const cardStyles = [
-  "feature-card--sky",
-  "feature-card--yellow",
-  "feature-card--green",
-  "feature-card--pink",
-  "feature-card--purple",
-  "feature-card--orange",
-  "feature-card--blue",
-] as const;
-
 export default function Home() {
+  const drill = navItems.find((item) => item.href.startsWith("/number-drill/"));
+  const otherFeatures = navItems.filter((item) => item !== drill);
+
   return (
     <div className="home-shell">
-      <section className="home-hero" aria-labelledby="home-title">
-        <div className="hero-dots" aria-hidden="true" />
-        <div className="hero-content">
-          <div className="hero-copy">
-            <p className="hero-kicker">
-              <span aria-hidden="true">⚾</span>
-              <Ruby reading={`${TEAM.shortNameReading}でまなぼう`}>
-                {`${TEAM.shortName}で学ぼう`}
-              </Ruby>
-            </p>
-            <h1 id="home-title">
-              {TEAM.name}
-              <span>
-                {TEAM.subtitleSegments.map((seg, i) =>
-                  seg.reading ? (
-                    <Ruby key={i} reading={seg.reading}>
-                      {seg.text}
-                    </Ruby>
-                  ) : (
-                    <span key={i}>{seg.text}</span>
-                  ),
-                )}
-              </span>
-            </h1>
-            <p className="hero-message">
-              <Ruby reading="すきなあそびをえらんで、さっそくはじめよう！">
-                好きな遊びをえらんで、さっそくはじめよう！
-              </Ruby>
-            </p>
-          </div>
-
-          <div className="hero-logo-wrap" aria-hidden="true">
-            <span className="hero-star hero-star--one">★</span>
-            <span className="hero-star hero-star--two">★</span>
-            <div className="hero-logo-circle">
-              <Image
-                src={Logo.src}
-                width={184}
-                height={184}
-                alt={TEAM.logo.alt}
-                priority
-              />
-            </div>
-          </div>
+      <header className="home-heading">
+        <Image
+          src={Logo.src}
+          width={80}
+          height={80}
+          alt={TEAM.logo.alt}
+          priority
+          className="home-logo"
+        />
+        <div>
+          <h1>{TEAM.name}</h1>
+          <p>
+            {TEAM.subtitleSegments.map((segment, index) =>
+              segment.reading ? (
+                <Ruby key={index} reading={segment.reading}>
+                  {segment.text}
+                </Ruby>
+              ) : (
+                <span key={index}>{segment.text}</span>
+              ),
+            )}
+          </p>
         </div>
-        <div className="hero-wave" aria-hidden="true" />
-      </section>
+      </header>
 
-      <section className="feature-section" aria-labelledby="feature-title">
-        <div className="section-heading">
-          <span className="section-heading-icon" aria-hidden="true">
-            ✨
-          </span>
+      {drill && (
+        <Link href={drill.href} className="home-drill">
           <div>
-            <p>
-              <Ruby reading="なにしてあそぶ？">なにして遊ぶ？</Ruby>
-            </p>
-            <h2 id="feature-title">
-              <Ruby reading="めにゅーをえらぼう">メニューをえらぼう</Ruby>
+            <h2>
+              <Ruby reading={drill.titleReading}>{drill.title}</Ruby>
             </h2>
+            <p>
+              <Ruby reading={drill.descReading}>{drill.description}</Ruby>
+            </p>
           </div>
-        </div>
+          <span className="home-drill-action">
+            <Ruby reading="はじめる">はじめる</Ruby>
+            <span aria-hidden="true">→</span>
+          </span>
+        </Link>
+      )}
 
-        <div className="feature-grid">
-          {navItems.map((feature, index) => (
-            <Link
-              key={feature.href}
-              href={feature.href}
-              className={`feature-card ${cardStyles[index % cardStyles.length]}`}
-            >
-              <span className="feature-number" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="feature-icon" aria-hidden="true">
-                {feature.icon}
-              </span>
-              <span className="feature-copy">
-                <strong>
-                  <Ruby reading={feature.titleReading}>{feature.title}</Ruby>
-                </strong>
-                <span>
-                  <Ruby reading={feature.descReading}>
-                    {feature.description}
-                  </Ruby>
+      <section className="home-menu" aria-labelledby="menu-title">
+        <h2 id="menu-title">
+          <Ruby reading="めにゅー">メニュー</Ruby>
+        </h2>
+        <ul className="home-menu-list">
+          {otherFeatures.map((feature) => (
+            <li key={feature.href}>
+              <Link href={feature.href} className="home-menu-link">
+                <div>
+                  <h3>
+                    <Ruby reading={feature.titleReading}>{feature.title}</Ruby>
+                  </h3>
+                  <p>
+                    <Ruby reading={feature.descReading}>
+                      {feature.description}
+                    </Ruby>
+                  </p>
+                </div>
+                <span className="home-menu-arrow" aria-hidden="true">
+                  →
                 </span>
-              </span>
-              <span className="feature-arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </div>
   );

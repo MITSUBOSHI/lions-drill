@@ -7,6 +7,7 @@ import { FiMenu, FiX } from "react-icons/fi";
 import { useFurigana } from "@/contexts/FuriganaContext";
 import Ruby from "@/components/common/Ruby";
 import { navItems } from "@/constants/navigation";
+import { TEAM } from "@/config/team";
 
 type BreadcrumbItemType = {
   label: string;
@@ -122,17 +123,28 @@ export default function AppBreadcrumb() {
   }, [pathname]);
 
   return (
-    <div className="relative z-40" ref={menuRef}>
-      <div className="flex w-[calc(100%-2rem)] max-w-[1120px] mx-auto mb-4 px-3 md:px-4 min-h-14 justify-between items-center gap-3 rounded-2xl bg-[var(--surface-card-subtle)] border border-[var(--border-card)] shadow-[0_5px_20px_rgba(0,45,95,0.12)] backdrop-blur-md">
+    <div
+      className="relative z-40 border-t-4 border-t-[var(--color-brand-500)] border-b border-b-[var(--border-card)] bg-[var(--surface-card-subtle)]"
+      ref={menuRef}
+    >
+      <div className="flex w-[calc(100%-2rem)] max-w-[1120px] mx-auto min-h-16 justify-between items-center gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <button
-            className="flex md:hidden items-center justify-center min-w-11 min-h-11 bg-[var(--surface-brand)] rounded-xl border-none cursor-pointer text-[var(--interactive-primary)]"
+            className="flex items-center justify-center min-w-11 min-h-11 hover:bg-[var(--surface-brand)] rounded border-none cursor-pointer text-[var(--interactive-primary)]"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "メニューを閉じる" : "メニューを開く"}
             aria-expanded={menuOpen}
+            aria-controls="site-menu"
           >
             {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
           </button>
+
+          <Link
+            href="/"
+            className={`text-sm font-bold ${breadcrumbItems.length > 1 ? "md:hidden" : ""}`}
+          >
+            <Ruby reading={TEAM.shortNameReading}>{TEAM.shortName}</Ruby>
+          </Link>
 
           {breadcrumbItems.length > 1 ? (
             <nav
@@ -175,15 +187,13 @@ export default function AppBreadcrumb() {
                 ))}
               </ol>
             </nav>
-          ) : (
-            <div />
-          )}
+          ) : null}
         </div>
 
         <button
-          className={`text-sm font-bold rounded-xl px-4 min-h-11 border-2 cursor-pointer transition-colors shrink-0 ${
+          className={`text-sm font-medium rounded px-3 min-h-11 border cursor-pointer transition-colors shrink-0 ${
             furigana
-              ? "bg-[var(--interactive-primary)] text-white border-[var(--interactive-primary)]"
+              ? "bg-[var(--surface-brand)] text-[var(--text-primary)] border-[var(--interactive-primary)]"
               : "bg-transparent text-[var(--interactive-primary)] border-[var(--interactive-primary)]"
           }`}
           onClick={() => setFurigana(!furigana)}
@@ -195,7 +205,10 @@ export default function AppBreadcrumb() {
       </div>
 
       {menuOpen && (
-        <div className="block md:hidden absolute top-full left-0 right-0 z-50 bg-[var(--surface-card)] border-b border-[var(--border-card)] shadow-md">
+        <div
+          id="site-menu"
+          className="absolute top-full left-0 z-50 w-80 max-w-full bg-[var(--surface-card-subtle)] border border-[var(--border-card)] shadow-md"
+        >
           <nav aria-label="メニュー" className="flex flex-col">
             <Link
               href="/"
@@ -205,7 +218,6 @@ export default function AppBreadcrumb() {
                   : "text-[var(--text-primary)]"
               }`}
             >
-              <span className="text-lg">🏠</span>
               <Ruby reading="とっぷ">トップ</Ruby>
             </Link>
             {navItems.map((item) => {
@@ -222,7 +234,6 @@ export default function AppBreadcrumb() {
                       : "text-[var(--text-primary)]"
                   }`}
                 >
-                  <span className="text-lg">{item.icon}</span>
                   <Ruby reading={item.titleReading}>{item.title}</Ruby>
                 </Link>
               );
