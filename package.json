@@ -47,7 +47,7 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "next-sitemap": "^4.2.3",
-    "node-html-parser": "^9.0.23",
+    "node-html-parser": "^9.0.25",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "serve": "^14.2.8",
